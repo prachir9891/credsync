@@ -713,9 +713,9 @@ export default function HomePage() {
                 return (
                   <div
                     key={card.id}
-                    className="rounded-3xl bg-white border border-brand-border p-7 flex flex-col justify-between hover:shadow-card-hover transition-all duration-300"
+                    className="border-glow-card rounded-3xl p-7 flex flex-col justify-between"
                   >
-                    <div>
+                    <div className="relative z-10">
                       <div className="flex items-center justify-between mb-5">
                         <span className="w-11 h-11 rounded-2xl bg-brand-emeraldSoft text-brand-emerald flex items-center justify-center">
                           <Icon className="w-5 h-5" />
@@ -741,7 +741,7 @@ export default function HomePage() {
                       </div>
                     </div>
 
-                    <div className="mt-6 pt-5 border-t border-brand-border/70">
+                    <div className="relative z-10 mt-6 pt-5 border-t border-brand-border/70">
                       <Button to={card.to} variant="outline" className="w-full justify-between">
                         Explore {card.title}
                         <ArrowRight className="w-4 h-4" />

@@ -76,4 +76,58 @@
     opacity: 0.9;
     background-position: 100% 50%;
   }
+  .border-glow-card {
+    position: relative;
+    background: #ffffff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .border-glow-card::before {
+    content: '';
+    position: absolute;
+    inset: -1.5px;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(120deg, #057A55, #F4644E, #11373A, #057A55);
+    background-size: 300% 300%;
+    animation: borderGlowFlow 5s ease infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.55;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .border-glow-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at 80% 10%, rgba(5, 122, 85, 0.12), transparent 55%),
+                radial-gradient(circle at 20% 90%, rgba(244, 100, 78, 0.1), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .border-glow-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -12px rgba(5, 122, 85, 0.22), 0 8px 20px -8px rgba(244, 100, 78, 0.18);
+  }
+  .border-glow-card:hover::before {
+    opacity: 1;
+  }
+  .border-glow-card:hover::after {
+    opacity: 1;
+  }
+}
+
+@keyframes borderGlowFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
